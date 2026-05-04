@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Managment extends Model
+{
+    protected $table='managment';
+    protected $fillable=['name','price','description'];
+}
