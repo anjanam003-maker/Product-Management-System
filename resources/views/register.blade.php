@@ -21,27 +21,27 @@
                 @csrf
 
                 <div class="form-group">
-                    <label>Name</label>
+                    <label style="color:black">Name</label>
                     <input type="text" name="name" placeholder="Enter your name">
                 </div>
 
                 <div class="form-group">
-                    <label>Phone No.</label>
+                    <label style="color:black">Phone No.</label>
                     <input type="text" name="phone" placeholder="Enter phone number">
                 </div>
 
                 <div class="form-group">
-                    <label>Email</label>
+                    <label style="color:black">Email</label>
                     <input type="email" name="email" placeholder="Enter email address">
                 </div>
 
                 <div class="form-group">
-                    <label>Password</label>
+                    <label style="color:black">Password</label>
                     <input type="password" id="password" name="password" placeholder="Enter password">
                 </div>
 
                 <div class="form-group">
-                    <label>Confirm Password</label>
+                    <label style="color:black">Confirm Password</label>
                     <input type="password" id="confirm_password" name="password_confirmation" placeholder="Confirm password">
                 </div>
 

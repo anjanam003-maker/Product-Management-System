@@ -7,4 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Catogary extends Model
 {
     protected $fillable = ['name','description'];
+
+    public function products(){
+        return $this->hasMany(Product::class, 'category_id');
+    }
 }

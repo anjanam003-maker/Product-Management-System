@@ -6,8 +6,8 @@
     <title>@yield('title')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <style>
-        .header{
-            background: #8e2828;
+        /*.header{
+            background: #9ca0da;
             border-bottom: 1px solid #e8e8e8;
             padding: 0 2rem;
             height: 70px;
@@ -20,7 +20,7 @@
         }
         .header h2{
             color: white;
-        }
+        }*/
         
         .form-wrapper {
             min-height: 80vh;
@@ -72,7 +72,7 @@
 
         
         
-        button {
+        /*button {
             width: 100%;
             height: 44px;
             background: #05152c;
@@ -208,19 +208,125 @@
 
         .btn-delete:hover { 
             background: #fef2f2; 
-        }
+        }*/
+        /* Remove or replace old global button style */
+    button {
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    /* Page spacing */
+    #content, .content-wrapper {
+        padding: 25px;
+    }
+
+    /* Header */
+    .header {
+        background: #9ca0da;
+        padding: 0 2rem;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .header h3 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .header a {
+        color: #111;
+        font-weight: 500;
+    }
+
+    /* Add button */
+    .btn-add-product {
+        width: auto !important;
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 6px;
+        background: #0d6efd;
+        color: white;
+    }
+
+    /* Table */
+    .table th,
+    .table td {
+        vertical-align: middle;
+        padding: 14px 12px;
+    }
+
+    .table th:last-child,
+    .table td:last-child {
+        width: 180px;
+        text-align: center;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .btn-action {
+        width: 75px !important;
+        height: 36px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    .btn-edit {
+        background: #0d6efd;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #05152c;
+        color: white;
+    }
+    .auth-header {
+        justify-content: center;
+    }
+
+    .logout-btn {
+        background: transparent;
+        color: #111;
+        font-weight: 500;
+        width: auto !important;
+        height: auto !important;
+        padding: 0;
+    }
+
+    .logout-btn:hover {
+        text-decoration: underline;
+        background: transparent;
+    }
     </style>
     
 </head>
 <body>
-    <div class="header">
+
+    
+    <div class="header {{ request()->is('register') || request()->is('login') ? 'auth-header' : '' }}">
         <h3>Product Management</h3>
-        <a>Catogary</a>
-        <a>Home</a>
-        <a>Logout</a>
-        
+
+        @if (session()->has('users'))
+            <div class="nav-links">
+                <a href="/category">Category</a>
+                <a href="/products">Home</a>
+
+                <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+                    @csrf
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+        @endif
     </div>
     <div>
+
         @yield('content')
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>

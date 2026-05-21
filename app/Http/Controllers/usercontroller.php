@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 use App\Models\User;
+use Error;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use function Laravel\Prompts\error;
 
 class usercontroller extends Controller
 {
@@ -43,7 +46,7 @@ class usercontroller extends Controller
     {
         return view('login');
     }
-    public function login(Request $request)
+     public function login(Request $request)
     {
 
         $credential = $request->validate([
@@ -52,9 +55,24 @@ class usercontroller extends Controller
         ]);
 
         if (Auth::attempt($credential)) {
+            $request->session()->regenerate();
             return redirect('/products');
         } else {
-            return "error";
+            return back()->with('error',"Invalid credential");
         }
+        if ($user) {
+            $request->session()->put('users', $user->id);
+            return redirect('/products');
+        }
+    }
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        
+        $request->session()->forget('users');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
     }
 }
